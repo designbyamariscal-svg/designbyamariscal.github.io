@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0b">
+<title>Render 360 — designbyamariscal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Página del 360 a pantalla completa (para usar el movimiento del celular) */
+  html,body{height:100%;overflow:hidden;background:#000}
+  .vr-page .viewer360{position:fixed;inset:0;margin:0;padding:0;border:0}
+  .vr-page .viewer360__stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none;touch-action:none}
+  .vr-page .viewer360__cap{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 12px) 14px 26px;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+  .vr-page .viewer360__cap>*{pointer-events:auto}
+  .vr-page .viewer360__tools{bottom:calc(env(safe-area-inset-bottom) + 16px);right:14px}
+  .vr-back{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(10,10,9,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(243,239,232,.3)}
+  .vr-ask{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 26px;border-radius:18px;background:rgba(10,10,9,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);text-align:center;width:min(300px,84vw)}
+  .vr-ask[hidden]{display:none}
+  .vr-ask p{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .vr-ask b{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#141412;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+</style>
+</head>
+<body class="vr-page">
+  <figure class="viewer360" id="viewer360">
+    <div class="viewer360__stage" id="v360Stage">
+      <canvas class="viewer360__canvas" id="v360Canvas"></canvas>
+      <div class="viewer360__hint" id="v360Hint"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="17" ry="6.5"/><path d="M24 7c-5 5-5 29 0 34M24 7c5 5 5 29 0 34"/></svg><span>Arrastra para explorar</span></div>
+      <button type="button" class="vr-ask" id="vrAsk" hidden>
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2M3.5 9a8 8 0 0 0 0 6M20.5 9a8 8 0 0 1 0 6"/></svg>
+        <p>Mueve tu celular para recorrer el espacio.</p>
+        <b>Activar movimiento</b>
+      </button>
+      <div class="viewer360__tools">
+        <button type="button" class="viewer360__btn viewer360__btn--gyro" id="v360Gyro" aria-label="Mover con el celular" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2M3.5 9a8 8 0 0 0 0 6M20.5 9a8 8 0 0 1 0 6"/></svg></button>
+        <button type="button" class="viewer360__btn" id="v360ZoomOut" aria-label="Alejar">−</button>
+        <button type="button" class="viewer360__btn" id="v360ZoomIn" aria-label="Acercar">+</button>
+        <button type="button" class="viewer360__btn" id="v360Full" aria-label="Pantalla completa" hidden></button>
+      </div>
+    </div>
+    <figcaption class="film__cap viewer360__cap">
+      <button type="button" class="vr-back" id="vrBack"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg>Volver</button>
+      <span class="film__title" id="v360Title"></span>
+      <span class="viewer360__scenes" id="v360Scenes"></span>
+    </figcaption>
+  </figure>
+<script src="proyectos.js"></script>
+<script src="v360.js"></script>
+</body>
+</html>
